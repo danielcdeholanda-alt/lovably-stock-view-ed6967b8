@@ -16,6 +16,7 @@ import {
   type PaleteStatus,
 } from "@/data/estoque";
 import { useEstrutura } from "@/lib/estrutura-queries";
+import { EtiquetasPaleteDialog, type DadosEtiqueta } from "@/components/estoque/EtiquetasPalete";
 import { usePapel } from "@/lib/auth";
 import {
   useAjusteInventario,
@@ -176,6 +177,7 @@ function FormEntrada({ itens }: { itens: ItemEstoque[] }) {
   const [observacao, setObservacao] = useState("");
   const [viaEtiqueta, setViaEtiqueta] = useState(false);
   const [confirmado, setConfirmado] = useState(false);
+  const [etiquetas, setEtiquetas] = useState<DadosEtiqueta[]>([]);
   const { data: sugestoes = [] } = useSugestaoRuas(
     estrutura.galpaoId,
     produto?.id,
@@ -236,6 +238,18 @@ function FormEntrada({ itens }: { itens: ItemEstoque[] }) {
           toast.success(
             `${novos.length} palete(s) em ${area}-${rua}: ${novos.map((n) => n.endereco).join(", ")}`,
           );
+          setEtiquetas(
+            novos.map((n) => ({
+              codigo: n.codigo,
+              endereco: n.endereco,
+              lote: n.lote ?? lote,
+              quantidade: n.quantidade ?? qtd,
+              validade: n.validade ?? validade,
+              fabricacao: fabricacao || null,
+              produtoCodigo: produto.codigo,
+              produtoNome: produto.nome,
+            })),
+          );
           setQuantidade("");
           setPaletes("1");
           setLote("");
@@ -250,6 +264,7 @@ function FormEntrada({ itens }: { itens: ItemEstoque[] }) {
 
   return (
     <form onSubmit={submit} className="space-y-3">
+      <EtiquetasPaleteDialog lista={etiquetas} onFechar={() => setEtiquetas([])} />
       <LeitorEtiqueta
         onAplicar={(l) => {
           if (l.codigo) setCodigo(normalizarCodigo(l.codigo));

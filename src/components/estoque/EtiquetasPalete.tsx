@@ -12,6 +12,7 @@ export type DadosEtiqueta = {
   produtoCodigo: string;
   produtoNome: string;
   fabricacao?: string | null;
+  dataEntrada?: string;
 };
 
 const data = (d?: string | null) => (d ? d.slice(0, 10).split("-").reverse().join("/") : "—");
@@ -20,7 +21,7 @@ const esc = (s: string) =>
 
 function htmlEtiqueta(e: DadosEtiqueta, qr: string) {
   return `<section class="et">
-  <div class="topo"><b>WMS ESTOQUE</b><span>Entrada: ${new Date().toLocaleString("pt-BR")}</span></div>
+  <div class="topo"><b>WMS ESTOQUE</b><span>Entrada: ${(e.dataEntrada ? new Date(e.dataEntrada) : new Date()).toLocaleString("pt-BR")}</span></div>
   <img src="${qr}" alt="" />
   <div class="cod">${esc(e.codigo)}</div>
   <div class="end">ENDEREÇO: <b>${esc(e.endereco ?? "—")}</b></div>

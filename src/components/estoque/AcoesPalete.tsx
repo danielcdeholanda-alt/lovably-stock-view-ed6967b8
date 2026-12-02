@@ -20,6 +20,7 @@ import {
 import { PALETE_STATUS_LABEL, type ItemEstoque } from "@/data/estoque";
 import { useEnderecos, useSaidaPorRegra, useTransferencia } from "@/lib/estoque-queries";
 import { useEstrutura } from "@/lib/estrutura-queries";
+import { imprimirEtiquetas } from "@/components/estoque/EtiquetasPalete";
 
 type Acao = "menu" | "retirar" | "transferir";
 
@@ -102,6 +103,26 @@ function Conteudo({
           </Button>
           <Button variant="secondary" disabled={!disponivel} onClick={() => setAcao("transferir")}>
             Transferir palete
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() =>
+              imprimirEtiquetas([
+                {
+                  codigo: item.paleteCodigo,
+                  endereco: item.endereco ?? `${item.area}-${item.rua}-${item.posicao}`,
+                  lote: item.lote,
+                  quantidade: item.quantidade,
+                  validade: item.validade,
+                  fabricacao: item.dataFabricacao,
+                  produtoCodigo: item.codigo,
+                  produtoNome: item.produto,
+                  dataEntrada: item.dataEntrada,
+                },
+              ]).catch((e: Error) => toast.error(e.message))
+            }
+          >
+            Reimprimir etiqueta
           </Button>
         </div>
       )}

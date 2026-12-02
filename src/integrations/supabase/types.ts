@@ -24,6 +24,7 @@ export type Database = {
           ordem: number
           tipo_armazenagem: Database["public"]["Enums"]["tipo_armazenagem"]
         }
+        ComputedFields: never
         Insert: {
           altura_max?: number
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           valor_anterior: Json | null
           valor_novo: Json | null
         }
+        ComputedFields: never
         Insert: {
           acao: string
           created_at?: string
@@ -106,6 +108,7 @@ export type Database = {
           status: Database["public"]["Enums"]["endereco_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           area: string
           area_id: string
@@ -176,6 +179,7 @@ export type Database = {
           politica_saida: Database["public"]["Enums"]["politica_saida"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -226,6 +230,7 @@ export type Database = {
           usuario_id: string | null
           validade: string | null
         }
+        ComputedFields: never
         Insert: {
           area: string
           area_destino?: string | null
@@ -328,6 +333,7 @@ export type Database = {
           usuario_entrada: string | null
           validade: string
         }
+        ComputedFields: never
         Insert: {
           area: string
           codigo?: string
@@ -399,6 +405,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           created_at?: string
@@ -426,6 +433,7 @@ export type Database = {
           unidade: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -433,8 +441,8 @@ export type Database = {
           descricao?: string | null
           id?: string
           nome: string
-          sabor_codigo?: string | null
-          tipo_codigo?: string | null
+          sabor_codigo?: never
+          tipo_codigo?: never
           unidade?: string
           updated_at?: string
         }
@@ -445,8 +453,8 @@ export type Database = {
           descricao?: string | null
           id?: string
           nome?: string
-          sabor_codigo?: string | null
-          tipo_codigo?: string | null
+          sabor_codigo?: never
+          tipo_codigo?: never
           unidade?: string
           updated_at?: string
         }
@@ -460,6 +468,7 @@ export type Database = {
           nome: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -486,6 +495,7 @@ export type Database = {
           produto_id: string | null
           rua: number
         }
+        ComputedFields: never
         Insert: {
           area: string
           area_id: string
@@ -528,6 +538,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -564,7 +575,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      exigir_login: { Args: never; Returns: string }
+      exigir_login: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

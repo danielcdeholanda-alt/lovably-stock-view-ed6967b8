@@ -16,6 +16,7 @@ import {
   Users,
   Warehouse,
 } from "lucide-react";
+import { AlternarTema } from "@/components/AlternarTema";
 import { supabase } from "@/integrations/supabase/client";
 import { usePapel } from "@/lib/auth";
 import { EstruturaProvider, useEstrutura } from "@/lib/estrutura-queries";
@@ -183,6 +184,7 @@ function Cabecalho() {
               ))}
             </select>
           )}
+          <AlternarTema />
           <span
             className="hidden max-w-[14rem] truncate text-xs text-muted-foreground md:inline"
             title={email}

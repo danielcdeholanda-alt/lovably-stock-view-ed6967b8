@@ -63,7 +63,7 @@ export function TabelaEstoque({ itens }: { itens: ItemEstoque[] }) {
     <section className={cn(painelCls, "overflow-hidden")}>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 pb-4 pt-5">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold tracking-tight">Posições de estoque (FIFO)</h2>
+          <h2 className="text-base font-semibold tracking-tight">Posições de estoque</h2>
           <p className="mt-1 text-xs text-muted-foreground">
             Ordenado pela validade mais antiga — primeiro a sair
           </p>

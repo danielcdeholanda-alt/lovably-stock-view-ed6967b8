@@ -547,7 +547,7 @@ function FormSaida({ itens }: { itens: ItemEstoque[] }) {
       <div className="flex gap-2">
         {(
           [
-            ["auto", `Automática (${politica})`],
+            ["auto", "Automática"],
             ["manual", "Manual"],
           ] as const
         ).map(([k, l]) => (

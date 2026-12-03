@@ -197,8 +197,8 @@ export function MapaEstoque({ itens }: { itens: ItemEstoque[] }) {
         </div>
       </div>
 
-      <div className="max-h-[560px] overflow-auto border-y border-border/70 bg-background/30 px-5 py-4">
-        <div className="space-y-1">
+      <div className="max-h-[560px] overflow-auto border-y border-border/70 bg-background/30 py-4 pl-0 pr-5">
+        <div className="min-w-max space-y-1">
           {mapa.map((linha, i) => {
             const ocupadosRua = linha.filter((c) => c.item).length;
             return (
@@ -206,7 +206,7 @@ export function MapaEstoque({ itens }: { itens: ItemEstoque[] }) {
                 key={ruas[i].rua}
                 className="mapa-rua group flex items-center gap-[3px] rounded-md py-0.5 pr-2 transition-colors hover:bg-accent/30"
               >
-                <span className="sticky left-0 z-10 w-16 shrink-0 pr-2 text-right font-mono text-[10px] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground">
+                <span className="sticky left-0 z-10 flex w-20 shrink-0 self-stretch items-center justify-end border-r border-border bg-card py-0.5 pl-2 pr-3 font-mono text-[10px] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground">
                   {area}-{String(ruas[i].rua).padStart(2, "0")}
                 </span>
                 {linha.map((c) => {

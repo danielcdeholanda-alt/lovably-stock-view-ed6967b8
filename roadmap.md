@@ -5,3 +5,4 @@
 - [x] Atualização de segurança dos pacotes TanStack
 - [x] Aplicar novo visual inspirado no template Vessa (tema claro quente, terracota, pílulas)
 - [x] Menu lateral, cabeçalho e cards de KPI estilo Vessa
+- [x] Corrigir precisão visual da ocupação, placeholders e rótulos de todas as áreas; verificar sem alterar estoque.

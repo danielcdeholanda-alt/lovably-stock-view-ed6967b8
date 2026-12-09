@@ -5,6 +5,7 @@ import { useEstrutura } from "@/lib/estrutura-queries";
 import { AcoesPalete } from "@/components/estoque/AcoesPalete";
 import { cn } from "@/lib/utils";
 import { LeitorCodigo } from "@/components/estoque/LeitorCodigo";
+import { formatarOcupacao, percentualOcupacao } from "@/lib/ocupacao";
 
 function corPalete(c: CelulaPalete) {
   if (!c.item) return "bg-secondary/50";
@@ -66,7 +67,7 @@ export function MapaEstoque({ itens }: { itens: ItemEstoque[] }) {
   const ruas = estrutura.ruasDaArea(area);
   const capacidade = estrutura.capacidadeArea(area);
   const ocupados = itens.filter((i) => i.area === area).length;
-  const ocupacao = capacidade ? Math.round((ocupados / capacidade) * 100) : 0;
+  const ocupacao = percentualOcupacao(ocupados, capacidade);
 
   return (
     <section className="mapa-surface overflow-hidden rounded-xl border border-border bg-card shadow-lg shadow-background/40">
@@ -88,7 +89,9 @@ export function MapaEstoque({ itens }: { itens: ItemEstoque[] }) {
             <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
               Ocupação
             </span>
-            <span className="font-mono text-sm font-semibold text-foreground">{ocupacao}%</span>
+            <span className="font-mono text-sm font-semibold text-foreground">
+              {formatarOcupacao(ocupacao)}
+            </span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary/70">
             <div

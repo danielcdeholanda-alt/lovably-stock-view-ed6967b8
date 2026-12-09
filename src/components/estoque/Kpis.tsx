@@ -1,13 +1,14 @@
 import { statusValidade, type ItemEstoque } from "@/data/estoque";
 import { useEstrutura } from "@/lib/estrutura-queries";
 import { cn } from "@/lib/utils";
+import { formatarOcupacao, percentualOcupacao } from "@/lib/ocupacao";
 import { AlertTriangle, Boxes, PackageCheck, Warehouse } from "lucide-react";
 
 export function Kpis({ itens }: { itens: ItemEstoque[] }) {
   const { ruas, capacidadeTotal } = useEstrutura();
   const paletes = itens.length;
   const caixas = itens.reduce((s, i) => s + i.quantidade, 0);
-  const ocupacao = capacidadeTotal ? Math.round((paletes / capacidadeTotal) * 100) : 0;
+  const ocupacao = percentualOcupacao(paletes, capacidadeTotal);
   const criticos = itens.filter((i) => statusValidade(i.validade) === "critico").length;
   const vencidos = itens.filter((i) => statusValidade(i.validade) === "vencido").length;
   const skus = new Set(itens.map((i) => i.codigo)).size;
@@ -22,7 +23,7 @@ export function Kpis({ itens }: { itens: ItemEstoque[] }) {
     },
     {
       label: "Ocupação do armazém",
-      value: `${ocupacao}%`,
+      value: formatarOcupacao(ocupacao),
       hint: `${capacidadeTotal.toLocaleString("pt-BR")} posições de palete`,
       icon: Warehouse,
       chip: "bg-chart-3/12 text-chart-3",

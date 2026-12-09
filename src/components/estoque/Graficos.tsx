@@ -42,7 +42,14 @@ export function Graficos({ itens }: { itens: ItemEstoque[] }) {
         </p>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={porArea} margin={{ left: 8, right: 16 }}>
-            <XAxis dataKey="area" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
+            <XAxis
+              dataKey="area"
+              interval={0}
+              angle={-35}
+              textAnchor="end"
+              height={55}
+              tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+            />
             <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
             <Tooltip
               contentStyle={{

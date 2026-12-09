@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Share occupancy presentation helpers between KPI and map views: keep the raw percentage for progress widths and localize only displayed values to prevent inconsistent rounding.

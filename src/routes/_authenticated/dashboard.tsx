@@ -10,6 +10,7 @@ import { VencimentosPainel } from "@/components/estoque/VencimentosPainel";
 import { useEstoque } from "@/lib/estoque-queries";
 import { useEstrutura } from "@/lib/estrutura-queries";
 import { HOJE } from "@/data/estoque";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Painel() {
   const { galpaoId, galpao, areas, carregando } = useEstrutura();
   const { data: itens = [], isLoading, error } = useEstoque(galpaoId);
+  const aguardandoDados = isLoading || carregando;
 
   return (
     <main className="mx-auto flex w-full max-w-[1400px] flex-col gap-4 px-4 py-6">
@@ -57,16 +59,36 @@ function Painel() {
         </p>
       )}
 
-      <Kpis itens={itens} />
-      <PainelMovimentacao itens={itens} />
-      <MapaEstoque itens={itens} />
-      <VencimentosPainel itens={itens} />
-
-      <Graficos itens={itens} />
-      <AgrupamentoProdutos itens={itens} />
-      <TabelaEstoque itens={itens} />
-      {(isLoading || carregando) && (
-        <p className="text-xs text-muted-foreground">Carregando dados…</p>
+      {aguardandoDados ? (
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Carregando estoque">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {Array.from({ length: 4 }, (_, indice) => (
+              <Skeleton key={indice} className="h-40 rounded-2xl" />
+            ))}
+          </div>
+          <Skeleton className="h-72 rounded-xl" />
+          <Skeleton className="h-[560px] rounded-xl" />
+          <Skeleton className="h-64 rounded-xl" />
+          <div className="grid gap-3 lg:grid-cols-5">
+            <Skeleton className="h-80 rounded-xl lg:col-span-3" />
+            <Skeleton className="h-80 rounded-xl lg:col-span-2" />
+          </div>
+          <Skeleton className="h-64 rounded-xl" />
+          <Skeleton className="h-80 rounded-xl" />
+          <p role="status" className="text-xs text-muted-foreground">
+            Carregando dados…
+          </p>
+        </div>
+      ) : (
+        <>
+          <Kpis itens={itens} />
+          <PainelMovimentacao itens={itens} />
+          <MapaEstoque itens={itens} />
+          <VencimentosPainel itens={itens} />
+          <Graficos itens={itens} />
+          <AgrupamentoProdutos itens={itens} />
+          <TabelaEstoque itens={itens} />
+        </>
       )}
     </main>
   );

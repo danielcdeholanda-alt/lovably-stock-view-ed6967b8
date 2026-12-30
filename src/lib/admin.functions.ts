@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { traduzir } from "@/lib/admin-mensagens";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 const novoUsuario = z.object({
   email: z.string().email(),
@@ -18,14 +20,28 @@ async function garantirAdmin(
   if (error || data !== true) throw new Error("Somente administradores podem fazer isso");
 }
 
+async function bootstrapDisponivel(supabaseAdmin: SupabaseClient<Database>) {
+  const [usuarios, perfis, papeis] = await Promise.all([
+    supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1 }),
+    supabaseAdmin.from("profiles").select("id", { count: "exact", head: true }),
+    supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }),
+  ]);
+  if (
+    usuarios.error ||
+    perfis.error ||
+    papeis.error ||
+    perfis.count === null ||
+    papeis.count === null
+  ) {
+    throw new Error("Não foi possível verificar a criação do primeiro administrador");
+  }
+  return usuarios.data.users.length === 0 && perfis.count === 0 && papeis.count === 0;
+}
+
 /** Público: informa se o sistema ainda não tem nenhum usuário (bootstrap do 1º admin). */
 export const precisaBootstrap = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count, error } = await supabaseAdmin
-    .from("profiles")
-    .select("id", { count: "exact", head: true });
-  if (error) throw new Error(error.message);
-  return { precisa: (count ?? 0) === 0 };
+  return { precisa: await bootstrapDisponivel(supabaseAdmin) };
 });
 
 /** Público apenas enquanto não existir nenhum usuário: cria o primeiro administrador. */
@@ -33,16 +49,16 @@ export const criarPrimeiroAdmin = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => novoUsuario.omit({ role: true }).parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin
-      .from("profiles")
-      .select("id", { count: "exact", head: true });
-    if ((count ?? 0) > 0) throw new Error("O sistema já possui usuários cadastrados");
+    if (!(await bootstrapDisponivel(supabaseAdmin))) {
+      throw new Error("O sistema já possui usuários cadastrados");
+    }
 
     const { error } = await supabaseAdmin.auth.admin.createUser({
       email: data.email,
       password: data.senha,
       email_confirm: true,
       user_metadata: { nome: data.nome },
+      app_metadata: { bootstrap_admin: true },
     });
     if (error) throw new Error(traduzir(error.message));
     return { ok: true };
@@ -127,9 +143,18 @@ export const criarUsuario = createServerFn({ method: "POST" })
       email: data.email,
       password: data.senha,
       email_confirm: true,
-      user_metadata: { nome: data.nome, role: data.role, senha_provisoria: true },
+      user_metadata: { nome: data.nome, senha_provisoria: true },
     });
     if (error) throw new Error(traduzir(error.message));
+    // O gatilho cria operador; somente este caminho autenticado por um admin pode elevá-lo.
+    if (criado.user && data.role === "admin") {
+      const { error: papelError } = await supabaseAdmin
+        .from("user_roles")
+        .update({ role: "admin" })
+        .eq("user_id", criado.user.id)
+        .eq("role", "operador");
+      if (papelError) throw new Error(traduzir(papelError.message));
+    }
     return { id: criado.user?.id };
   });
 
